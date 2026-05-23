@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Privacy Policy – CalcVault (Calculator Vault)</title>
+  <title>Privacy Policy – Calculator Vault</title>
   <style>
     * {
       margin: 0;
@@ -136,80 +136,82 @@
 <body>
 <div class="container">
   <div class="header">
-    <h1>🔐 CalcVault</h1>
-    <div class="sub">Calculator Vault – Privacy Policy</div>
-    <div style="margin-top: 1rem;"><span class="badge">🔒 NO DATA COLLECTION</span></div>
+    <h1>🔐 Calculator Vault</h1>
+    <div class="sub">Privacy Policy for Calculator Vault</div>
+    <div style="margin-top: 1rem;"><span class="badge">🔒 Local-Only Privacy</span></div>
   </div>
 
   <div class="content">
     <p><strong>Effective date:</strong> <span id="effectiveDate"></span></p>
     <p><strong>App package name:</strong> <code>com.yash.securevault</code><br>
-    <strong>Store listing:</strong> CalcVault – Secret Photo Locker</p>
+    <strong>Store listing:</strong> Calculator Vault – Secret Photo Locker</p>
 
-    <p>This privacy policy applies to <strong>CalcVault</strong> (“the App”) – a private, offline photo & video locker disguised as a working calculator. The App is developed with your privacy as the highest priority.</p>
+    <p>This privacy policy applies to <strong>Calculator Vault</strong> (internal Expo app name: <code>Calculator</code>), a secure media vault app built with Expo and React Native. The app is designed to store user-selected photos and videos locally on the device.</p>
 
-    <h2>1. No Data Collection – 100% Offline</h2>
-    <p>CalcVault <strong>does NOT collect, store, transmit, or share any personal data</strong>. There are no servers, no analytics SDKs, no crash reporters, and no third‑party tracking. The app never requests internet permission and cannot send any information outside your device.</p>
+    <h2>1. No Data Collection – Offline First</h2>
+    <p>Calculator Vault <strong>does NOT collect, transmit, or share any personal data</strong>. There are no analytics SDKs, no crash reporting services, and no third-party tracking libraries in the current app code.</p>
 
-    <h2>2. What Information Is Stored Locally (on your device only)</h2>
+    <h2>2. What Information Is Stored Locally</h2>
     <ul>
-      <li><strong>Encrypted PIN & settings</strong> – Your PIN is stored as a salted SHA‑256 hash inside Android’s secure Keystore (via <code>expo-secure-store</code>). The raw PIN never leaves the app.</li>
-      <li><strong>Encrypted media files</strong> – Photos and videos you choose to import are encrypted with AES‑256‑CBC using a randomly generated per‑file IV. Encrypted files are saved inside the app’s private directory (<code>.vault/</code>). Original files are never retained after import.</li>
-      <li><strong>Encrypted metadata</strong> – Original filenames, MIME types, and file sizes are also encrypted and stored in a local JSON file (metadata.json).</li>
-      <li><strong>Biometric preference</strong> – If you enable fingerprint / FaceID unlock, a simple flag is saved locally (no biometric data is read or stored by the app).</li>
+      <li><strong>Encrypted PIN hash + salt</strong> – The app stores the user PIN as a SHA-256 hash with a random salt in secure storage via <code>expo-secure-store</code>. The raw PIN is never stored in plaintext.</li>
+      <li><strong>Master encryption key</strong> – A randomly generated vault key is stored securely with <code>expo-secure-store</code> and is used to encrypt all vault data.</li>
+      <li><strong>Encrypted media files</strong> – Imported photos and videos are encrypted using AES-256-CBC with a random IV and saved in the app’s private documents folder under <code>.vault/</code>.</li>
+      <li><strong>Encrypted metadata</strong> – File metadata (including original filename, MIME type, extension, and item state) is encrypted and saved inside <code>.vault/metadata.json</code>. Metadata is not stored in plaintext.</li>
     </ul>
-    <p><strong>None of this information is ever shared, uploaded, or accessible by any third party.</strong></p>
+    <p><strong>All data remains on the user’s device.</strong> No app data is uploaded to any cloud service or external server.</p>
 
     <h2>3. Permissions Used & Why</h2>
     <ul>
-      <li><strong>READ_MEDIA_IMAGES / READ_MEDIA_VIDEO</strong> (Android) or <strong>Photo Library access</strong> (iOS) – Only used when you explicitly tap “+ / Import” to select photos/videos from your device. The app never accesses your gallery automatically.</li>
-      <li><strong>USE_BIOMETRIC / Face ID</strong> – Optional: used only if you enable biometric unlock. The system authentication prompt verifies your identity; the app never receives or stores your fingerprint/face data.</li>
-      <li><strong>No camera, microphone, location, contacts, or internet permission.</strong></li>
+      <li><strong>READ_MEDIA_IMAGES / READ_MEDIA_VIDEO</strong> – Used only when the user explicitly selects photos or videos to import into the vault.</li>
+      <li><strong>expo-image-picker</strong> is used for gallery import. The app does not automatically scan your library.</li>
+      <li><strong>VIBRATE</strong> – Used for haptic feedback in the app interface.</li>
+      <li><strong>RECORD_AUDIO</strong> – Present in the Android manifest but not actively used by the current release of the app.</li>
+      <li><strong>USE_BIOMETRIC / USE_FINGERPRINT</strong> – Included in Android permissions configuration but the current app code does not implement biometric unlock in the active release.</li>
+      <li><strong>No internet permission</strong> is requested for normal use, and the app does not require network access to secure or view vault contents.</li>
     </ul>
 
     <h2>4. How Your Media Is Protected</h2>
     <ul>
-      <li><strong>AES‑256 encryption</strong> – Each file is encrypted with a unique random IV and a master key that lives inside the Android Keystore / iOS Secure Enclave.</li>
-      <li><strong>Obfuscated filenames</strong> – All vault files are renamed to random strings with a <code>.dat</code> extension. No one can guess the content by browsing the file system.</li>
-      <li><strong>Auto‑lock & cleanup</strong> – After a period of inactivity (5–120 seconds, user‑configurable) or when you leave the vault (background, lock screen), the vault locks and all temporary decrypted files are immediately deleted.</li>
-      <li><strong>No screenshots</strong> – Android version uses <code>FLAG_SECURE</code> to prevent screenshots/recording inside the vault.</li>
+      <li><strong>AES-256-CBC encryption</strong> – Each file is encrypted with a random IV and the app’s master key.</li>
+      <li><strong>Obfuscated storage names</strong> – Vault files are saved under randomized <code>.dat</code> names so nobody can identify them by browsing the files.</li>
+      <li><strong>Temporary cache handling</strong> – Decrypted content is written only to the app cache directory for preview/export and is removed when the app closes the viewer or deletes the item.</li>
+      <li><strong>App-private storage</strong> – Encrypted vault data is stored in the app’s private filesystem. Android/iOS remove this data automatically when the app is uninstalled.</li>
     </ul>
 
-    <h2>5. Children’s Privacy (COPPA / GDPR‑K)</h2>
-    <p>CalcVault does not knowingly collect any personal information from children under 13. The app is not directed toward children, but parents may supervise usage. Because zero data leaves the device, no special consent is required under COPPA. If you are a parent and believe your child has provided information through the app (which is impossible), please contact us and we will assist.</p>
-
-    <h2>6. Third‑Party Services</h2>
-    <p><strong>None.</strong> The app does not integrate any third‑party libraries that collect data (no Firebase, no AdMob, no Facebook, no crashlytics). All dependencies are open‑source and operate purely locally (React Native, Expo modules, crypto‑js, etc.).</p>
-
-    <h2>7. Data Deletion</h2>
-    <p>All data stored by CalcVault is deleted when:</p>
+    <h2>5. Data Deletion</h2>
+    <p>Vault data is deleted when:</p>
     <ul>
-      <li>You delete individual items inside the vault – they are permanently erased from encrypted storage.</li>
-      <li>You uninstall the app – the entire <code>.vault/</code> folder and all app‑private storage are automatically removed by the operating system.</li>
+      <li>You delete an item inside the vault – the encrypted file and its metadata entry are removed.</li>
+      <li>You uninstall the app – the operating system deletes all app-private storage, including <code>.vault/</code> and cache directories.</li>
     </ul>
-    <p>No backup or cloud copy exists.</p>
+    <p>If the user enables the optional "delete original after import" setting, the app will also attempt to remove the selected source media from the device gallery after import.</p>
+
+    <h2>6. Third-Party Services</h2>
+    <p><strong>None.</strong> The current app code does not integrate external analytics, advertising, crash reporting, or cloud services. Dependencies such as React Native, Expo modules, and <code>crypto-js</code> are used only for local app functionality.</p>
+
+    <h2>7. Children’s Privacy</h2>
+    <p>Calculator Vault does not collect any personal information from children under 13. The app is not designed for kids, and because it stores data locally, no child data is transmitted to third parties.</p>
 
     <h2>8. Changes to This Privacy Policy</h2>
-    <p>We may update this policy from time to time to reflect clarifications or improvements. Any changes will be posted on this page, and the “Effective date” at the top will be updated. Continued use of the app means acceptance of any revised policy.</p>
+    <p>We may update this policy to reflect code or configuration changes. Any updates will be posted on this page and the effective date will be updated accordingly.</p>
 
     <div class="contact">
       <h3 style="margin-top: 0;">📬 Contact</h3>
-      <p>If you have any privacy‑related questions or concerns about CalcVault, please contact:<br>
-      <strong>Email:</strong> <a href="mailto:privacy@calcvaultexample.com">privacy@calcvaultexample.com</a><br>
+      <p>If you have privacy-related questions or concerns, please contact:<br>
+      <strong>Email:</strong> <a href="mailto:seemayash012@gmail.com">privacy@calcvaultexample.com</a><br>
       (Replace with your actual support email before publishing.)</p>
     </div>
 
     <hr>
-    <p style="font-size: 0.85rem; text-align: center;">🔒 <strong>Summary:</strong> Zero data collection, total local encryption, offline‑first privacy. This policy complies with Google Play’s “User Data” policy and does not require special consent because no personal or sensitive data is transmitted.</p>
+    <p style="font-size: 0.85rem; text-align: center;">🔒 <strong>Summary:</strong> Calculator Vault stores all user media locally, encrypts vault data, and does not share personal information outside the device.</p>
   </div>
 
   <div class="footer">
-    &copy; <span id="currentYear"></span> CalcVault – All rights reserved. • Designed for complete transparency
+    &copy; <span id="currentYear"></span> Calculator Vault – All rights reserved.
   </div>
 </div>
 
 <script>
-  // Set effective date to today and current year
   const today = new Date();
   const formattedDate = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   document.getElementById('effectiveDate').innerText = formattedDate;
