@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Privacy Policy – CalcVault (Calculator Vault)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      color: #1e293b;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: #0f172a;
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: white;
+      margin-bottom: 0.4rem;
+    }
+
+    .header .sub {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .content {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .badge {
+      background: #eef2ff;
+      color: #1e40af;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.6rem 0 0.8rem 0;
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.4rem 0;
+      color: #1e293b;
+    }
+
+    p, li {
+      color: #334155;
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    hr {
+      margin: 1.8rem 0;
+      border: none;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .footer {
+      background: #f8fafc;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #475569;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .contact {
+      background: #f1f5f9;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .content {
+        padding: 1.5rem;
+      }
+      .header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔐 CalcVault</h1>
+    <div class="sub">Calculator Vault – Privacy Policy</div>
+    <div style="margin-top: 1rem;"><span class="badge">🔒 NO DATA COLLECTION</span></div>
+  </div>
+
+  <div class="content">
+    <p><strong>Effective date:</strong> <span id="effectiveDate"></span></p>
+    <p><strong>App package name:</strong> <code>com.yash.securevault</code><br>
+    <strong>Store listing:</strong> CalcVault – Secret Photo Locker</p>
+
+    <p>This privacy policy applies to <strong>CalcVault</strong> (“the App”) – a private, offline photo & video locker disguised as a working calculator. The App is developed with your privacy as the highest priority.</p>
+
+    <h2>1. No Data Collection – 100% Offline</h2>
+    <p>CalcVault <strong>does NOT collect, store, transmit, or share any personal data</strong>. There are no servers, no analytics SDKs, no crash reporters, and no third‑party tracking. The app never requests internet permission and cannot send any information outside your device.</p>
+
+    <h2>2. What Information Is Stored Locally (on your device only)</h2>
+    <ul>
+      <li><strong>Encrypted PIN & settings</strong> – Your PIN is stored as a salted SHA‑256 hash inside Android’s secure Keystore (via <code>expo-secure-store</code>). The raw PIN never leaves the app.</li>
+      <li><strong>Encrypted media files</strong> – Photos and videos you choose to import are encrypted with AES‑256‑CBC using a randomly generated per‑file IV. Encrypted files are saved inside the app’s private directory (<code>.vault/</code>). Original files are never retained after import.</li>
+      <li><strong>Encrypted metadata</strong> – Original filenames, MIME types, and file sizes are also encrypted and stored in a local JSON file (metadata.json).</li>
+      <li><strong>Biometric preference</strong> – If you enable fingerprint / FaceID unlock, a simple flag is saved locally (no biometric data is read or stored by the app).</li>
+    </ul>
+    <p><strong>None of this information is ever shared, uploaded, or accessible by any third party.</strong></p>
+
+    <h2>3. Permissions Used & Why</h2>
+    <ul>
+      <li><strong>READ_MEDIA_IMAGES / READ_MEDIA_VIDEO</strong> (Android) or <strong>Photo Library access</strong> (iOS) – Only used when you explicitly tap “+ / Import” to select photos/videos from your device. The app never accesses your gallery automatically.</li>
+      <li><strong>USE_BIOMETRIC / Face ID</strong> – Optional: used only if you enable biometric unlock. The system authentication prompt verifies your identity; the app never receives or stores your fingerprint/face data.</li>
+      <li><strong>No camera, microphone, location, contacts, or internet permission.</strong></li>
+    </ul>
+
+    <h2>4. How Your Media Is Protected</h2>
+    <ul>
+      <li><strong>AES‑256 encryption</strong> – Each file is encrypted with a unique random IV and a master key that lives inside the Android Keystore / iOS Secure Enclave.</li>
+      <li><strong>Obfuscated filenames</strong> – All vault files are renamed to random strings with a <code>.dat</code> extension. No one can guess the content by browsing the file system.</li>
+      <li><strong>Auto‑lock & cleanup</strong> – After a period of inactivity (5–120 seconds, user‑configurable) or when you leave the vault (background, lock screen), the vault locks and all temporary decrypted files are immediately deleted.</li>
+      <li><strong>No screenshots</strong> – Android version uses <code>FLAG_SECURE</code> to prevent screenshots/recording inside the vault.</li>
+    </ul>
+
+    <h2>5. Children’s Privacy (COPPA / GDPR‑K)</h2>
+    <p>CalcVault does not knowingly collect any personal information from children under 13. The app is not directed toward children, but parents may supervise usage. Because zero data leaves the device, no special consent is required under COPPA. If you are a parent and believe your child has provided information through the app (which is impossible), please contact us and we will assist.</p>
+
+    <h2>6. Third‑Party Services</h2>
+    <p><strong>None.</strong> The app does not integrate any third‑party libraries that collect data (no Firebase, no AdMob, no Facebook, no crashlytics). All dependencies are open‑source and operate purely locally (React Native, Expo modules, crypto‑js, etc.).</p>
+
+    <h2>7. Data Deletion</h2>
+    <p>All data stored by CalcVault is deleted when:</p>
+    <ul>
+      <li>You delete individual items inside the vault – they are permanently erased from encrypted storage.</li>
+      <li>You uninstall the app – the entire <code>.vault/</code> folder and all app‑private storage are automatically removed by the operating system.</li>
+    </ul>
+    <p>No backup or cloud copy exists.</p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>We may update this policy from time to time to reflect clarifications or improvements. Any changes will be posted on this page, and the “Effective date” at the top will be updated. Continued use of the app means acceptance of any revised policy.</p>
+
+    <div class="contact">
+      <h3 style="margin-top: 0;">📬 Contact</h3>
+      <p>If you have any privacy‑related questions or concerns about CalcVault, please contact:<br>
+      <strong>Email:</strong> <a href="mailto:privacy@calcvaultexample.com">privacy@calcvaultexample.com</a><br>
+      (Replace with your actual support email before publishing.)</p>
+    </div>
+
+    <hr>
+    <p style="font-size: 0.85rem; text-align: center;">🔒 <strong>Summary:</strong> Zero data collection, total local encryption, offline‑first privacy. This policy complies with Google Play’s “User Data” policy and does not require special consent because no personal or sensitive data is transmitted.</p>
+  </div>
+
+  <div class="footer">
+    &copy; <span id="currentYear"></span> CalcVault – All rights reserved. • Designed for complete transparency
+  </div>
+</div>
+
+<script>
+  // Set effective date to today and current year
+  const today = new Date();
+  const formattedDate = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('effectiveDate').innerText = formattedDate;
+  document.getElementById('currentYear').innerText = today.getFullYear();
+</script>
+</body>
+</html>
